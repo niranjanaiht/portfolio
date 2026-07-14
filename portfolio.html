@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D. Niranjan | Portfolio</title>
+  <style>
+    /* --- CSS CUSTOM VARIABLES (Theming & Colors) --- */
+    :root {
+      --bg: #fffbeb;          /* Amber 50 */
+      --text: #1e293b;        /* Slate 800 */
+      --text-muted: #475569;  /* Slate 600 */
+      --card-bg: #ffffff;
+      --card-bg-alt: #ecfdf5;  /* Emerald 50 */
+      --border-color: #1e293b;
+
+      /* Theme Brand Colors */
+      --blue: #3b82f6;
+      --green: #10b981;
+      --yellow: #facc15;
+      --red: #ef4444;
+
+      --shadow: 4px 4px 0px 0px var(--border-color);
+      --shadow-hover: 2px 2px 0px 0px var(--border-color);
+      --font-family: 'Fredoka', 'Quicksand', system-ui, sans-serif;
+    }
+
+    body.dark-mode {
+      --bg: #0f172a;          /* Slate 900 */
+      --text: #f8fafc;        /* Slate 50 */
+      --text-muted: #cbd5e1;  /* Slate 300 */
+      --card-bg: #1e293b;      /* Slate 800 */
+      --card-bg-alt: #0f172a;
+      --border-color: #1e293b;
+      --shadow: 4px 4px 0px 0px #000000;
+      --shadow-hover: 2px 2px 0px 0px #000000;
+    }
+
+    /* --- RESET & BASE STYLES --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-family);
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+      cursor: none; /* Hide default cursor to show custom shuriken */
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* --- CUSTOM SHURIKEN CURSOR --- */
+    #custom-cursor {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      #custom-cursor {
+        display: block;
+      }
+    }
+
+    .shuriken-spin {
+      animation: spin 3s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* --- BACKGROUND DECORATIONS --- */
+    .bg-decorations {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    body.dark-mode .bg-decorations {
+      opacity: 0.15;
+    }
+
+    /* Floating Clouds */
+    .cloud {
+      position: absolute;
+      background: white;
+      border: 4px solid var(--border-color);
+      border-radius: 50px;
+      height: 40px;
+      width: 120px;
+      box-shadow: var(--shadow);
+    }
+    .cloud::before {
+      content: '';
+      position: absolute;
+      background: white;
+      border-top: 4px solid var(--border-color);
+      border-radius: 50%;
+      height: 60px;
+      width: 60px;
+      top: -30px;
+      left: 20px;
+    }
+
+    .cloud-slow {
+      top: 15%;
+      animation: floatSlow 25s linear infinite;
+    }
+
+    .cloud-fast {
+      top: 35%;
+      animation: floatFast 15s linear infinite;
+    }
+
+    @keyframes floatSlow {
+      0% { left: -150px; }
+      100% { left: 105vw; }
+    }
+
+    @keyframes floatFast {
+      0% { left: -150px; }
+      100% { left: 105vw; }
+    }
+
+    /* Cartoon Bamboo Stalks */
+    .bamboo {
+      position: absolute;
+      bottom: 0;
+      width: 24px;
+      height: 400px;
+      background-color: #059669;
+      border: 4px solid var(--border-color);
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .bamboo { display: block; }
+    }
+
+    .bamboo-left { left: 40px; }
+    .bamboo-right { right: 40px; height: 500px; background-color: #10b981; }
+
+    .bamboo-node {
+      position: absolute;
+      width: 36px;
+      height: 8px;
+      background-color: #047857;
+      border-radius: 10px;
+      left: -10px;
+      border: 2px solid var(--border-color);
+    }
+
+    /* --- LAYOUT UTILITIES --- */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* --- HEADER & NAVIGATION --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg);
+      border-bottom: 4px solid var(--border-color);
+      backdrop-filter: blur(8px);
+      transition: background-color 0.3s;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--blue);
+      letter-spacing: 0.05em;
+    }
+
+    .logo-badge {
+      background-color: var(--red);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-item {
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-item.active, .nav-item:hover {
+      border-color: var(--border-color);
+      background-color: var(--card-bg);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-btn {
+      background-color: var(--yellow);
+      border: 3px solid var(--border-color);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-hover);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.9);
+    }
+
+    .theme-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--border-color);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .avatar-container {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      background-color: var(--blue);
+      border-radius: 50%;
+      border: 6px solid var(--border-color);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ninja Eye Cutout Animation */
+    .ninja-mask {
+      width: 100%;
+      height: 35%;
+      background-color: #fef3c7; /* Skin tone */
+      position: absolute;
+      top: 35%;
+      border-top: 4px solid var(--border-color);
+      border-bottom: 4px solid var(--border-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ninja-eye {
+      width: 14px;
+      height: 14px;
+      background-color: var(--border-color);
+      border-radius: 50%;
+      position: relative;
+      animation: blink 4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .hero-tag {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title { font-size: 4.5rem; }
+    }
+
+    .hero-title span {
+      color: var(--blue);
+    }
+
+    /* Typewriter Wrap */
+    .typewriter-container {
+      height: 40px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .cursor-blink {
+      width: 3px;
+      height: 24px;
+      background-color: var(--text);
+      margin-left: 4px;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 12px;
+      border: 4px solid var(--border-color);
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow);
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-primary {
+      background-color: var(--blue);
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: var(--yellow);
+      color: var(--border-color);
+    }
+
+    /* --- SECTION CONFIGURATION --- */
+    section {
+      padding: 80px 0;
+      border-top: 4px solid var(--border-color);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header { font-size: 2.5rem; }
+    }
+
+    .header-badge {
+      padding: 8px;
+      border-radius: 10px;
+      border: 3px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* --- ABOUT ME --- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+
+    .about-box {
+      background-color: var(--card-bg-alt);
+      border: 4px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-box h3 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    .about-box p {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .feature-stack {
+      display: flex;
+      flex-col: column;
+      gap: 16px;
+      flex-direction: column;
+    }
+
+    .feature-card {
+      background-color: var(--card-bg);
+      border: 4px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      padding: 8px;
+      background-color: var(--red);
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-card:nth-child(2) .feature-icon {
+      background-color: var(--blue);
+    }
+
+    .feature-details h4 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .feature-details p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* --- TIMELINE (EDUCATION) --- */
+    .timeline {
+      position: relative;
+      border-left: 4px solid var(--border-color);
+      margin-left: 16px;
+      padding-left: 32px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -44px;
+      top: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--blue);
+      border: 4px solid var(--border-color);
+    }
+
+    .timeline-item:nth-child(2)::before {
+      background-color: var(--yellow);
+    }
+
+    .timeline-item:nth-child(3)::before {
+      background-color: var(--green);
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      font-weight: 900;
+      background-color: var(--card-bg-alt);
+      border: 2px solid var(--border-color);
+      padding: 4px 12px;
+      border-radius: 50px;
+      display: inline-block;
+    }
+
+    .timeline-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-top: 12px;
+    }
+
+    .timeline-corp {
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .timeline-desc {
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* --- PROJECTS (FLIP CARDS) --- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .card-perspective {
+      perspective: 1000px;
+      height: 320px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* Hover state: trigger 3D Flip */
+    .card-perspective:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border: 4px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .card-front {
+      background-color: var(--card-bg);
+    }
+
+    .card-back {
+      background-color: var(--red);
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .scroll-emoji {
+      font-size: 2rem;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-top: 12px;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    .card-tech-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-tech {
+      background-color: var(--bg);
+      border: 1px solid var(--border-color);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-back h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .card-back p {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-top: 16px;
+    }
+
+    .flip-indicator {
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      background-color: white;
+      color: var(--border-color);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 2px solid var(--border-color);
+      align-self: flex-end;
+    }
+
+    /* --- SKILLS (PROGRESS BARS) --- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 800px;
+    }
+
+    @media (min-width: 768px) {
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .skill-bar-outer {
+      width: 100%;
+      height: 24px;
+      background-color: var(--card-bg-alt);
+      border: 4px solid var(--border-color);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .skill-bar-inner {
+      height: 100%;
+      width: 0%;
+      border-right: 4px solid var(--border-color);
+      transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+    }
+
+    /* --- CERTIFICATIONS --- */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .cert-card {
+      background-color: var(--card-bg);
+      border: 4px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .cert-badge {
+      font-size: 2rem;
+      background-color: var(--card-bg-alt);
+      border: 2px solid var(--border-color);
+      padding: 8px;
+      border-radius: 12px;
+      height: fit-content;
+    }
+
+    .cert-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .cert-issuer {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    /* --- CONTACT FORM --- */
+    .contact-box {
+      background-color: var(--red);
+      color: white;
+      border: 8px solid var(--border-color);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 8px 8px 0px 0px var(--border-color);
+    }
+
+    .contact-header {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .contact-subheader {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .contact-pill {
+      background-color: white;
+      color: var(--border-color);
+      border: 3px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-input, .form-textarea {
+      background-color: white;
+      color: #1e293b;
+      border: 4px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      box-shadow: 0 0 0 4px var(--yellow);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 48px 0;
+      border-top: 8px solid var(--border-color);
+    }
+
+    footer p {
+      font-weight: 700;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- --- SHURIKEN CURSOR --- -->
+  <div id="custom-cursor">
+    <svg class="shuriken-spin" width="24" height="24" viewBox="0 0 24 24" fill="#ef4444" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" />
+      <circle cx="12" cy="12" r="2" fill="#facc15" />
+    </svg>
+  </div>
+
+  <!-- --- CARTOON SCENERY BACKGROUND --- -->
+  <div class="bg-decorations">
+    <div class="cloud cloud-slow"></div>
+    <div class="cloud cloud-fast"></div>
+    <div class="bamboo bamboo-left">
+      <div class="bamboo-node" style="top: 80px;"></div>
+      <div class="bamboo-node" style="top: 180px;"></div>
+      <div class="bamboo-node" style="top: 280px;"></div>
+    </div>
+    <div class="bamboo bamboo-right">
+      <div class="bamboo-node" style="top: 100px;"></div>
+      <div class="bamboo-node" style="top: 220px;"></div>
+      <div class="bamboo-node" style="top: 340px;"></div>
+    </div>
+  </div>
+
+  <!-- --- STICKY NAVIGATION --- -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo">
+        <span class="logo-badge">N</span> Niranjan.dev
+      </div>
+      <nav class="nav-links">
+        <a href="#home" class="nav-item active" data-tab="home">Home</a>
+        <a href="#about" class="nav-item" data-tab="about">About</a>
+        <a href="#education" class="nav-item" data-tab="education">Education</a>
+        <a href="#projects" class="nav-item" data-tab="projects">Projects</a>
+        <a href="#skills" class="nav-item" data-tab="skills">Skills</a>
+        <a href="#certifications" class="nav-item" data-tab="certifications">Certs</a>
+        <a href="#contact" class="nav-item" data-tab="contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+        <svg id="theme-icon" viewBox="0 0 24 24">
+          <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- --- MAIN CONTENT PORTFOLIO --- -->
+  <main class="container">
+
+    <!-- 🥷 HERO SECTION -->
+    <section id="home" class="hero" style="border: none;">
+      <div class="avatar-container">
+        <div class="avatar">
+          <div class="ninja-mask">
+            <div class="ninja-eye"></div>
+            <div class="ninja-eye"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-tag">Scroll of Code #2026</div>
+      <h1 class="hero-title">Hey, I'm <span>Niranjan</span>!</h1>
+
+      <!-- Typewriter Animation -->
+      <div class="typewriter-container">
+        <span id="typewriter"></span>
+        <span class="cursor-blink"></span>
+      </div>
+
+      <p class="hero-desc">
+        Frontend Developer with a strong foundation in HTML, CSS, and JavaScript, focused on building responsive, user-friendly, and performance-conscious web interfaces.
+      </p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">My Jutsus (Projects)</a>
+        <a href="#contact" class="btn btn-secondary">Summon Me</a>
+      </div>
+    </section>
+
+    <!-- 👤 ABOUT ME SECTION -->
+    <section id="about">
+      <div class="section-header">
+        <div class="header-badge" style="background-color: var(--yellow);">
+          👤
+        </div>
+        About Me
+      </div>
+      <div class="about-grid">
+        <div class="about-box">
+          <h3>My Ninja Path</h3>
+          <p>
+            Frontend Developer with a strong foundation in HTML, CSS, and JavaScript, focused on building responsive, user-friendly, and performance-conscious web interfaces. Comfortable turning designs into clean, maintainable code, following basic UI/UX principles, and collaborating with version control tools in team-based development environments. Passionate about continuous learning and applying best practices in modern frontend development.
+          </p>
+          <div class="tags">
+            <div class="tag">📍 Chennai</div>
+            <div class="tag">🎓 B.E. CSE Student</div>
+            <div class="tag">💼 Open to Work</div>
+          </div>
+        </div>
+        <div class="feature-stack">
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-details">
+              <h4>Responsive Interfaces</h4>
+              <p>Building performance-conscious, user-friendly web interfaces.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎋</div>
+            <div class="feature-details">
+              <h4>Clean Codebase</h4>
+              <p>Maintainable code following basic UI/UX principles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎓 EDUCATION SECTION -->
+    <section id="education">
+      <div class="section-header">
+        <div class="header-badge" style="background-color: var(--red); color: white;">
+          🎓
+        </div>
+        Ninja Journeys (Education)
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-date">2026 - PRESENT</span>
+          <h3 class="timeline-title">B.E. Computer Science Engineering</h3>
+          <p class="timeline-corp">Anand Institute of Higher Technology, Kazhipattur</p>
+          <p class="timeline-desc">Current CGPA: 8.4</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">2021 - 2023</span>
+          <h3 class="timeline-title">HSC (+1, +2)</h3>
+          <p class="timeline-corp">Shanthi Nikethan Matric Hr. Sec. School, Sembakkam</p>
+          <p class="timeline-desc">Percentage: 76% (+1), 78% (+2)</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">2021</span>
+          <h3 class="timeline-title">SSLC (10th)</h3>
+          <p class="timeline-corp">St. Joseph's Matric Hr. Sec. School, Medavakkam</p>
+          <p class="timeline-desc">Percentage: 100%</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🚀 PROJECTS SECTION -->
+    <section id="projects">
+      <div class="section-header">
+        <div class="header-badge" style="background-color: var(--green); color: white;">
+          🚀
+        </div>
+        Secret Jutsus (Projects)
+      </div>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="card-perspective">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-header">
+                <span class="scroll-emoji">📜</span>
+                <span style="font-weight: 800;">SIH</span>
+              </div>
+              <div>
+                <h3 class="card-title">AI-Powered Tourist Platform</h3>
+                <p class="card-desc">Built the web interface for an AI-based tourism use case for Jharkhand, developed for Smart India Hackathon (SIH).</p>
+              </div>
+              <div class="card-tech-group">
+                <span class="card-tech">HTML</span>
+                <span class="card-tech">CSS</span>
+                <span class="card-tech">JavaScript</span>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>Inside the Scroll</h3>
+              <p>A web interface built as part of a Smart India Hackathon submission, applying AI-based tourism recommendations for Jharkhand.</p>
+              <div class="flip-indicator">Flip back 💫</div>
+            </div>
+          </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="card-perspective">
+          <div class="card-inner">
+            <div class="card-front" style="background-color: var(--card-bg-alt);">
+              <div class="card-header">
+                <span class="scroll-emoji">🍽️</span>
+                <span style="font-weight: 800;">Static Site</span>
+              </div>
+              <div>
+                <h3 class="card-title">Restaurant Website</h3>
+                <p class="card-desc">A responsive static site built with HTML and CSS.</p>
+              </div>
+              <div class="card-tech-group">
+                <span class="card-tech">HTML</span>
+                <span class="card-tech">CSS</span>
+              </div>
+            </div>
+            <div class="card-back" style="background-color: var(--blue);">
+              <h3>Inside the Scroll</h3>
+              <p>A clean, responsive static webpage showcasing a restaurant's pages, built with plain HTML and CSS.</p>
+              <div class="flip-indicator">Flip back 💫</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🛠 SKILLS SECTION -->
+    <section id="skills">
+      <div class="section-header">
+        <div class="header-badge" style="background-color: var(--blue); color: white;">
+          🛠
+        </div>
+        Tools & Skills
+      </div>
+      <div class="skills-grid">
+        <div>
+          <div class="skill-label">
+            <span>HTML & CSS</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner" style="background-color: var(--red); width: 90%;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-label">
+            <span>JavaScript</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner" style="background-color: var(--blue); width: 80%;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-label">
+            <span>Git & GitHub</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner" style="background-color: var(--green); width: 85%;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-label">
+            <span>C, Python & Java (basics)</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner" style="background-color: var(--yellow); width: 65%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tags" style="margin-top: 32px;">
+        <div class="tag">MongoDB</div>
+        <div class="tag">MySQL</div>
+        <div class="tag">Visual Studio Code</div>
+        <div class="tag">Basic UI/UX Principles</div>
+        <div class="tag">Photoshop (basics)</div>
+        <div class="tag">Pandas & NumPy (basics)</div>
+        <div class="tag">Excel data & charts</div>
+      </div>
+    </section>
+
+    <!-- 🏅 CERTIFICATIONS SECTION -->
+    <section id="certifications">
+      <div class="section-header">
+        <div class="header-badge" style="background-color: var(--yellow);">
+          🏅
+        </div>
+        Certifications & Soft Skills
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-badge">🍃</div>
+          <div>
+            <h3 class="cert-title">MongoDB</h3>
+            <p class="cert-issuer">CERTIFICATION</p>
+          </div>
+        </div>
+      </div>
+      <div class="tags" style="margin-top: 24px;">
+        <div class="tag">Active Listening</div>
+        <div class="tag">Creativity</div>
+        <div class="tag">Adaptability</div>
+        <div class="tag">Teamwork</div>
+        <div class="tag">Time Management</div>
+      </div>
+    </section>
+
+    <!-- 📞 CONTACT SECTION -->
+    <section id="contact" style="margin-bottom: 80px;">
+      <div class="contact-box">
+        <h2 class="contact-header">Send a Carrier Pigeon!</h2>
+        <p class="contact-subheader">Let's craft the next digital layout together. Drop a message on this modern electronic scroll.</p>
+        <div class="contact-info">
+          <span class="contact-pill">📞 9884262947</span>
+          <span class="contact-pill">✉️ niranjan722005@gmail.com</span>
+          <span class="contact-pill">📍 Chennai</span>
+        </div>
+        <form id="contact-form" onsubmit="event.preventDefault(); alert('Message deployed!');">
+          <div class="form-grid">
+            <input type="text" class="form-input" placeholder="Your Name" required>
+            <input type="email" class="form-input" placeholder="Your Email" required>
+          </div>
+          <textarea class="form-textarea" rows="4" placeholder="Your Message..." required style="margin-bottom: 16px;"></textarea>
+          <button type="submit" class="btn btn-secondary" style="border-width: 4px;">Deploy Message ✉</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- --- FOOTER --- -->
+  <footer>
+    <div class="container">
+      <p>© 2026 D. Niranjan. Built with HTML, CSS, & Vanilla JS.</p>
+    </div>
+  </footer>
+
+  <!-- --- INTERACTIVE JAVASCRIPT --- -->
+  <script>
+    // 1. Theme Toggling (Light / Dark Mode)
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    const themeIcon = document.getElementById('theme-icon');
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      const isDark = body.classList.contains('dark-mode');
+
+      if (isDark) {
+        themeIcon.innerHTML = `<path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>`;
+      } else {
+        themeIcon.innerHTML = `<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z" />`;
+      }
+    });
+
+    // 2. Custom Cursor Tracking
+    const cursor = document.getElementById('custom-cursor');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // 3. Typewriter Effect
+    const words = ["Frontend Developer", "UI/UX Enthusiast", "JavaScript Learner"];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typewriterElement = document.getElementById('typewriter');
+
+    function type() {
+      const currentWord = words[wordIndex];
+      if (isDeleting) {
+        typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 50 : 120;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        speed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        speed = 500;
+      }
+
+      setTimeout(type, speed);
+    }
+    document.addEventListener("DOMContentLoaded", () => setTimeout(type, 1000));
+
+    // 4. Smooth Navigation & Scroll Spy (Highlights Active Link)
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= (sectionTop - 150)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('data-tab') === current) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
